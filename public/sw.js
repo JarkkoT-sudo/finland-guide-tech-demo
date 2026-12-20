@@ -1,0 +1,1 @@
+const C='fg-demo-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./manifest.webmanifest'])))});self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});self.addEventListener('push',e=>{e.waitUntil(self.registration.showNotification('Finland Guide',{body:e.data?e.data.text():'Demo'}))});
