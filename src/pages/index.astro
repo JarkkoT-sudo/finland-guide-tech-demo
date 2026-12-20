@@ -1,0 +1,102 @@
+---
+const T = [
+["FRONT PAGE","Staattinen paketti + cron-deploy","https://finlandguide.fi/","Actions-artefakti dist; cron palvelimella estetty: Crazy Domains bottitarkistus"],
+["FINLAND","Cloudflare Pages","https://finlandguide.fi/finland.html","wrangler.toml repossa; tili/DNS estää live-julkaisun"],
+["HELSINKI","Netlify","https://finlandguide.fi/helsinki.html","netlify.toml repossa; kirjautuminen vaaditaan Dropissa"],
+["ROVANIEMI","Vercel","https://finlandguide.fi/rovaniemi.html","vercel.json repossa; tili vaaditaan"],
+["EAT","GitHub Actions + SFTP/rsync","https://finlandguide.fi/eat.html","Actions buildaa; SFTP-avaimet puuttuvat, ei keksitty"],
+["ARTICLES","CDN-nopeutus","https://finlandguide.fi/","Ei tuotannon DNS-muutosta; esikatselu GitHub Pages CDN"],
+["MAP","Matomo","https://finlandguide.fi/map/","docker-compose palvelu; ei seuranta-IDta tuotantoon"],
+["CAPITAL REGION","EspoCRM","https://finlandguide.fi/capital-region.html","docker-compose palvelu; palvelin puuttuu"],
+["ROUTES","GitHub Pages / GitLab Pages","https://finlandguide.fi/routes.html","GitHub Pages LIVE tama sivu; .gitlab-ci.yml repossa"],
+["DISTRIBUTION POINTS","Surge / tiiny.host","https://finlandguide.fi/","tiiny.host Paste HTML -demo; Surge vaatii tilin/CLI"],
+["PRACTICAL","IPFS + gateway","https://finlandguide.fi/practical.html","Gateway-luku demo; pinnaus vaatii tilin/palvelimen"],
+["FAQ","WordPress REST API","https://finlandguide.fi/faq.html","LIVE: /wp-json/ ja pages-haku vastasivat"],
+["TAMPERE","Headless CMS Strapi/Directus/Payload","https://finlandguide.fi/tampere.html","docker-compose Directus; palvelin puuttuu"],
+["VANTAA","n8n / Make / Zapier","https://finlandguide.fi/vantaa.html","docker-compose n8n; Make/Zapier tili vaaditaan"],
+["TURKU","rclone + S3 R2/B2/Wasabi","https://finlandguide.fi/turku.html","Komento-ohje repossa; avaimet puuttuvat"],
+["ADVERTISE","Docker","https://finlandguide.fi/advertise/","Dockerfile + compose repossa; ei paikallista ajoa selaimessa"],
+["ASK GUIDE","Astro / Hugo / Eleventy","https://finlandguide.fi/ask.html","Astro LIVE tama sivu; Hugo/Eleventy config-ohje"],
+["FRONT PAGE > Next","Next.js / Nuxt staattisena","https://finlandguide.fi/","Config-ohje repossa; Astro valittu demoon"],
+["FINLAND > Haku","Pagefind","https://finlandguide.fi/finland.html","LIVE haku alla, indeksi buildissa"],
+["HELSINKI > CMS","Decap CMS / TinaCMS","https://finlandguide.fi/helsinki.html","Decap /admin/ LIVE UI; OAuth-proxy puuttuu kirjautumiseen"],
+["ROVANIEMI > Data","Supabase / Firebase","https://finlandguide.fi/rovaniemi.html","Tili vaaditaan; ei keksittyja tunnuksia"],
+["EAT > Analytiikka","Plausible / Umami","https://finlandguide.fi/eat.html","Umami compose; Cloud tili vaaditaan, ei IDta"],
+["ARTICLES > Sähköposti","Resend / Brevo","https://finlandguide.fi/","Tili + domain-varmennus vaaditaan"],
+["MAP > Kartta","MapLibre + PMTiles","https://finlandguide.fi/map/","MapLibre LIVE alla OSM-tiililla; PMTiles-tiedosto puuttuu"],
+["CAPITAL REGION > Haku","Meilisearch / Typesense","https://finlandguide.fi/capital-region.html","Compose-palvelu; Pagefind korvaa demossa"],
+["ROUTES > Valvonta","Sentry / Uptime Kuma","https://finlandguide.fi/routes.html","Uptime Kuma compose; Sentry tili vaaditaan"],
+["DISTRIBUTION > Builder","Webflow / Framer / Wix Studio","https://finlandguide.fi/","Tili vaaditaan; ei sopimusta"],
+["PRACTICAL > WP","WordPress Multisite","https://finlandguide.fi/practical.html","Tuotannon WP olemassa; multisite muuttaisi tuotantoa, ei tehty"],
+["FAQ > Flat-file","Kirby / Grav / Statamic","https://finlandguide.fi/faq.html","Compose/ohje; palvelin puuttuu"],
+["TAMPERE > Julkaisu","Ghost","https://finlandguide.fi/tampere.html","Ghost compose; Ghost(Pro) tili/maksu estaa"],
+["VANTAA > Uutiskirje","Buttondown / MailerLite","https://finlandguide.fi/vantaa.html","Tili vaaditaan"],
+["TURKU > Ajanvaraus","Cal.com","https://finlandguide.fi/turku.html","Tili vaaditaan; compose-ohje"],
+["ADVERTISE > Lomake","Typeform / Tally","https://finlandguide.fi/advertise/","Tally/Typeform tili julkaisuun; paikallinen lomakedemo alla"],
+["ASK GUIDE > Taulukko","Airtable / Baserow / NocoDB","https://finlandguide.fi/ask.html","Baserow compose; pilvi tili vaaditaan"],
+["FRONT PAGE > Admin","Retool / Appsmith / Budibase","https://finlandguide.fi/","Appsmith compose; pilvi tili vaaditaan"],
+["MAP > OSM","OpenStreetMap + Overpass","https://finlandguide.fi/map/","LIVE Overpass-haku alla"],
+["FINLAND > Edge","Cloudflare Workers / Deno Deploy","https://finlandguide.fi/finland.html","worker.js repossa; tili vaaditaan deployyn"],
+["HELSINKI > PaaS","Fly.io / Render / Railway","https://finlandguide.fi/helsinki.html","Tili vaaditaan; ei maksukorttia"],
+["ROVANIEMI > Backend","PocketBase","https://finlandguide.fi/rovaniemi.html","Compose-palvelu; palvelin puuttuu"],
+["EAT > Backend","Appwrite","https://finlandguide.fi/eat.html","Compose/ohje; pilvi tili vaaditaan"],
+["ARTICLES > SSO","Keycloak / Authentik","https://finlandguide.fi/","Compose-palvelu; palvelin puuttuu"],
+["CAPITAL REGION > S3","MinIO","https://finlandguide.fi/capital-region.html","Compose-palvelu; palvelin puuttuu"],
+["ROUTES > Postitus","Listmonk","https://finlandguide.fi/routes.html","Compose-palvelu; SMTP puuttuu"],
+["DISTRIBUTION > Kysely","Formbricks","https://finlandguide.fi/","Compose-palvelu; pilvi tili vaaditaan"],
+["PRACTICAL > Chat","Chatwoot","https://finlandguide.fi/practical.html","Compose-palvelu; pilvi tili vaaditaan"],
+["FAQ > Markkinointi","Mautic","https://finlandguide.fi/faq.html","Compose-palvelu; palvelin puuttuu"],
+["TAMPERE > Vektori","Qdrant / Weaviate / Chroma","https://finlandguide.fi/tampere.html","Qdrant compose; palvelin puuttuu"],
+["VANTAA > LLM-ops","Langfuse","https://finlandguide.fi/vantaa.html","Compose/ohje; pilvi tili vaaditaan"],
+["TURKU > LLM-proxy","LiteLLM","https://finlandguide.fi/turku.html","Compose + config; API-avaimet puuttuvat"],
+["ADVERTISE > AI-UI","OpenWebUI / LibreChat","https://finlandguide.fi/advertise/","Compose-palvelu; malli/avaimet puuttuvat"],
+["ASK GUIDE > Flow","Flowise / Langflow","https://finlandguide.fi/ask.html","Compose-palvelu; palvelin puuttuu"],
+["FRONT PAGE > Agentit","CrewAI / AutoGen","https://finlandguide.fi/","Python-ohje repossa; API-avaimet puuttuvat"],
+["FINLAND > Workflow","Temporal / Prefect","https://finlandguide.fi/finland.html","Compose/ohje; palvelin puuttuu"],
+["HELSINKI > Viestijono","RabbitMQ / NATS","https://finlandguide.fi/helsinki.html","Compose-palvelu; palvelin puuttuu"],
+["ROVANIEMI > Metriikat","Grafana + Prometheus","https://finlandguide.fi/rovaniemi.html","Compose-palvelut; palvelin puuttuu"],
+["EAT > Varmuuskopio","Backrest / Restic","https://finlandguide.fi/eat.html","Ohje repossa; kohde/avaimet puuttuvat"]
+];
+const base = import.meta.env.BASE_URL;
+---
+---
+<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finland Guide – tekniikkademo 20.12.2026</title>
+<link rel="manifest" href={base+"manifest.webmanifest"}>
+<link href={base+"pagefind/pagefind-ui.css"} rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css" rel="stylesheet">
+<style>body{margin:0;font-family:Georgia,serif;background:#f7f3ea;color:#14213d}header{background:#12325e;color:#fff;padding:18px 24px}header h1{margin:0;color:#d8a93c;font-size:34px}nav{display:flex;flex-wrap:wrap;gap:10px;background:#0d2447;padding:10px 24px}nav a{color:#fff;text-decoration:none;font:700 12px Arial;letter-spacing:.06em}nav a:hover{color:#d8a93c}main{max-width:1180px;margin:auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.card{background:#fff;border-top:4px solid #d8a93c;border-radius:8px;padding:14px;box-shadow:0 2px 8px #0002}.card h3{margin:4px 0}.menu{font:700 11px Arial;color:#12325e;letter-spacing:.08em}.status{font:13px Arial;background:#eef4ff;padding:8px;border-radius:6px}section{background:#fff;border-radius:8px;padding:18px;margin:18px 0}button{background:#12325e;color:#fff;border:0;padding:10px 14px;border-radius:6px;cursor:pointer}#map{height:360px;border-radius:8px}input,textarea{padding:9px;width:90%}</style></head>
+<body><header><h1>the finland guide</h1><p>DEMO – julkaisutekniikoiden kokeilut 20.12.2026 · ei tuotannon DNS-muutosta · sijoittajademo klo 22.00 EET</p></header>
+<nav>{["FRONT PAGE","FINLAND","HELSINKI","ROVANIEMI","EAT","ARTICLES","MAP","CAPITAL REGION","ROUTES","DISTRIBUTION POINTS","PRACTICAL","FAQ","TAMPERE","VANTAA","TURKU","ADVERTISE","ASK GUIDE"].map(m=><a href="#tekniikat">{m}</a>)}</nav>
+<main>
+<section><h2>Pagefind-haku (FINLAND &gt; Haku)</h2><div id="search"></div><p>Kokeile: Helsinki, Ghost, Umami, PocketBase.</p></section>
+<section><h2>Live-ominaisuudet</h2>
+<p><button id="audio">Ääniopas: kuuntele Helsinki-esittely</button> <button id="push">Web Push / ilmoitusdemo</button> <button id="weatherBtn">Sää + revontulet (Open-Meteo + NOAA)</button> <button id="routeBtn">Reittisuunnittelija Helsinki–Tampere (OSRM)</button></p>
+<p id="live">Ei vielä haettu.</p>
+<img alt="QR-koodi tähän demoon" width="160" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://jarkkot-sudo.github.io/finland-guide-tech-demo/">
+<p>QR-koodi osoittaa tähän demoon. PWA: manifest + service worker rekisteröidään; offline vaatii ensimmäisen latauksen.</p></section>
+<section><h2>MAP &gt; Kartta / OSM: MapLibre + Overpass</h2><div id="map"></div><p id="overpass">Overpass-haku käynnistyy…</p></section>
+<section><h2>AI-chat opas lähteineen (paikallinen demo)</h2><input id="q" placeholder="Kysy esim. Helsinki tai Rovaniemi"><button id="ask">Kysy</button><p id="ans"></p></section>
+<section><h2>AR-esikatselu (demo-malli)</h2><script is:inline type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script><model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" ar camera-controls style="width:100%;height:320px" alt="AR demo-malli, ei Finland Guide -kohde"></model-viewer><p>Demo-malli todistaa AR-komponentin; oikea kohdemalli puuttuu.</p></section>
+<section><h2>Tapahtumakalenteri automaattisella vanhentumisella (demodata)</h2><ul id="events"></ul></section>
+<section><h2>Kumppanipaneeli / lomakedemo</h2><form id="partner"><input required placeholder="Yritys"><br><textarea placeholder="Viesti (ei lähetetä ilman Tally/Chatwoot/EspoCRM-taustaa)"></textarea><br><button>Lähetä demossa</button></form><p id="partnerOut"></p><p>Decap CMS: <a href={base+"admin/"}>/admin/</a> · WordPress REST: <a href="https://finlandguide.fi/wp-json/">finlandguide.fi/wp-json/</a></p></section>
+<h2 id="tekniikat">Menu → submenu → tekniikka (56 + 10 ominaisuutta)</h2>
+<div class="grid">{T.map((t,i)=><article class="card" id={"tech-"+(i+1)}><div class="menu">{t[0]} → {t[1]}</div><h3>{i+1}. {t[1]}</h3><p>Esimerkki: <a href={t[2]}>{t[2]}</a></p><p class="status">{t[3]}</p></article>)}</div>
+<section><h2>Ominaisuus-submenut 57–66</h2><ol><li>PWA + offline</li><li>Web Push</li><li>QR-koodit</li><li>AR-esikatselu</li><li>Ääniopas</li><li>AI-chat opas lähteineen</li><li>Reittisuunnittelija</li><li>Sää + revontulet</li><li>Tapahtumakalenteri automaattisella vanhentumisella</li><li>Kumppanipaneeli</li></ol></section>
+</main>
+<script is:inline src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<script is:inline src="pagefind/pagefind-ui.js"></script>
+<script is:inline>
+window.addEventListener('DOMContentLoaded',()=>{try{new PagefindUI({element:'#search',showSubResults:true})}catch(e){document.querySelector('#search').textContent='Pagefind-indeksi puuttuu esikatselusta: '+e}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+try{const map=new maplibregl.Map({container:'map',style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm'}]},center:[24.9384,60.1699],zoom:11});new maplibregl.Marker().setLngLat([24.9384,60.1699]).setPopup(new maplibregl.Popup().setText('Helsinki – Finland Guide esimerkki')).addTo(map)}catch(e){}
+fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent('[out:json];node["tourism"](60.15,24.90,60.19,24.98);out count;')}).then(r=>r.json()).then(j=>{document.querySelector('#overpass').textContent='Overpass LIVE: tourism-kohteita Helsingin rajauksessa: '+((j.elements&&j.elements[0]&&j.elements[0].tags&&j.elements[0].tags.total)||'ei lukua')}).catch(e=>{document.querySelector('#overpass').textContent='Overpass-virhe: '+e});
+const ev=[{n:'Demo: mennyt tapahtuma',d:Date.now()-864e5},{n:'Demo: tuleva tapahtuma',d:Date.now()+864e5*7}].filter(x=>x.d>Date.now());document.querySelector('#events').innerHTML=ev.map(x=>'<li>'+x.n+' – '+new Date(x.d).toLocaleDateString('fi-FI')+'</li>').join('')+'<li>Mennyt demotapahtuma piilotettiin automaattisesti.</li>';
+});
+document.querySelector('#audio').onclick=()=>{const u=new SpeechSynthesisUtterance('Tervetuloa Helsinkiin. Finland Guide esittelee Helsingin nähtävyydet, ruokapaikat ja reitit.');u.lang='fi-FI';speechSynthesis.speak(u)};
+document.querySelector('#push').onclick=async()=>{if(!('Notification' in window)){alert('Selain ei tue ilmoituksia');return}const p=await Notification.requestPermission();if(p==='granted'){new Notification('Finland Guide demo',{body:'Ilmoitusdemo toimii. Aito Web Push vaatii VAPID-avaimet ja palvelimen.'})}};
+document.querySelector('#weatherBtn').onclick=async()=>{const el=document.querySelector('#live');el.textContent='Haetaan…';try{const w=await(await fetch('https://api.open-meteo.com/v1/forecast?latitude=60.1699&longitude=24.9384&current=temperature_2m,wind_speed_10m')).json();const k=await(await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json')).json();const last=k[k.length-1];el.textContent='Helsinki nyt: '+w.current.temperature_2m+' °C, tuuli '+w.current.wind_speed_10m+' km/h (Open-Meteo). NOAA Kp viimeisin rivi: '+JSON.stringify(last)}catch(e){el.textContent='Hakuvirhe: '+e}};
+document.querySelector('#routeBtn').onclick=async()=>{const el=document.querySelector('#live');try{const r=await(await fetch('https://router.project-osrm.org/route/v1/driving/24.9384,60.1699;23.7610,61.4978?overview=false')).json();el.textContent='OSRM Helsinki–Tampere: '+(r.routes[0].distance/1000).toFixed(1)+' km, '+(r.routes[0].duration/60).toFixed(0)+' min'}catch(e){el.textContent='OSRM-virhe: '+e}};
+document.querySelector('#ask').onclick=()=>{const q=document.querySelector('#q').value.toLowerCase();document.querySelector('#ans').innerHTML=q.includes('rovaniemi')?'Rovaniemi: katso <a href="https://finlandguide.fi/rovaniemi.html">finlandguide.fi/rovaniemi.html</a> (lähde)':q.includes('helsinki')?'Helsinki: katso <a href="https://finlandguide.fi/helsinki.html">finlandguide.fi/helsinki.html</a> (lähde)':'Paikallinen demo ei keksi vastausta. Lähde: <a href="https://finlandguide.fi/">finlandguide.fi</a>'};
+document.querySelector('#partner').onsubmit=e=>{e.preventDefault();document.querySelector('#partnerOut').textContent='Demo: lomake validoitu paikallisesti. Lähetys vaatii Tally/Formbricks/Chatwoot/EspoCRM-taustan.'};
+</script></body></html>
