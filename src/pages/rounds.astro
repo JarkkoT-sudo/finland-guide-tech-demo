@@ -1,0 +1,25 @@
+---
+const R=[
+["1 Julkaisu","RSS-syöte","Sitemap","robots.txt","JSON-LD","Open Graph"],
+["2 Haku","Fasetit","Synonyymit","Kirjoitusvirhetoleranssi","Viimeksi katsotut","Tallennetut haut"],
+["3 Kartta","Klusterointi","Lämpökartta","GPX-vienti","Offline-tiilet PMTiles","Saavutettavuusalue isochrone"],
+["4 Saavutettavuus","Kontrasti","Fonttikoko","Näppäimistönavigointi","Reduced motion","Ruudunlukijamaamerkit"],
+["5 Kielet 9","Suomi English Svenska","Deutsch Français Español","Italiano 日本語 中文","hreflang","Kielenvaihto submenu"],
+["6 Kaupungit","Helsinki Espoo Vantaa","Tampere Turku","Oulu","Rovaniemi","Kaupunkiopas-pohja"],
+["7 Reitit","1 päivä","3 päivää","5 päivää","7 päivää","Reitin jako QR"],
+["8 Teemat","Saunaopas","Luonto-opas","Talviopas","Kesäopas","Kulttuuri- ja historiaopas"],
+["9 Perhe","Lapsiperheopas","Lemmikkiopas","Esteettömyysopas","Senioriopas","Opiskelijaopas"],
+["10 Ruoka","Ruokaopas","Kahvilat","Torikauppa","Ruokakaupat","Allergiatiedot lähteellä"],
+["11 Ostokset","Ostosopas","Design","Käsityö","Kirpputorit","Lahjaopas"],
+["12 Tapahtumat","Tapahtumaopas","Automaattinen vanhentuminen","ICS-vienti","Muistutus","RSS-tapahtumat"],
+["13 Yhteisö","Finder Travel Buddy Host Meet Locals Friends Dating 18+","Matkapäiväkirja","Ryhmämatkat äänestys","Moderoidut arvostelut","Kuvakilpailu"],
+["14 Kumppanit","Sijoittajasivu","Mediakortti-live","Kumppanihakemisto","Työpaikat rekrytointi","Koulutus"],
+["15 Media","Podcast","Video-oppaat","Uutiskirje","API kumppaneille","Print-digitaalinen QR-silta"],
+["16 Matkadata","Juna-asemat Digitraffic","Lentoasemat lähdelinkki","Valuutta- ja budjettilaskuri","Pakkauslista","Live-kamerat lähdelinkki"],
+["17 Turvallisuus","Hätäopas 112","Säävaroitukset lähteellä","Liukkaus","Metsäturva","Vesiturva"],
+["18 Personointi","Suosikit","Katseluhistoria paikallisesti","Suositukset","Tallennetut reitit","Ilmoitusasetukset"],
+["19 Kestävyys","CO2-arvio lähteellä","Juna vs lento","Lähimatkailu","Jätteiden lajittelu","Luonnonsuojelu"],
+["20 Laatu","Uptime-valvonta","Linkkitarkistus","SEO-audit","Suorituskyky","Virheraportointi"]
+];
+---
+<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finland Guide – 20 kierrosta</title><style>body{margin:0;font-family:Georgia,serif;background:#f7f3ea;color:#14213d}header{background:#12325e;color:#fff;padding:18px 24px}header h1{color:#d8a93c;margin:0}main{max-width:1180px;margin:auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.card{background:#fff;border-top:4px solid #d8a93c;border-radius:8px;padding:14px}.menu{font:700 11px Arial;color:#12325e}</style></head><body><header><h1>the finland guide</h1><p>DEMO – 20 kierrosta, jokaisella oma submenu · ei keksittyjä tietoja · lähde finlandguide.fi</p></header><main data-pagefind-body><p><a href="../">← Tekniikkademo</a> · <a href="https://finlandguide.fi/">finlandguide.fi</a></p><div class="grid">{R.map((r,i)=><section class="card" id={"round-"+(i+1)}><div class="menu">KIERROS {r[0]} → SUBMENU</div><h2>{r[0]}</h2><ul>{r.slice(1).map(x=><li>{x} – demo/submenu, live-data vain lähteestä</li>)}</ul></section>)}</div></main></body></html>
